@@ -1,0 +1,38 @@
+Phần 1 – Thiết kế API Spec
+
+Hệ thống cần một API để lấy danh sách tất cả chuyến xe đang có. Em thiết kế endpoint:
+GET
+/api/v1/trips
+
+API này dùng để trả về toàn bộ danh sách chuyến xe cho client.
+
+Để lấy chi tiết một chuyến xe theo ID, em thiết kế:
+GET
+/api/v1/trips/{tripId}
+
+Trong đó tripId là định danh của chuyến xe và được truyền bằng @PathVariable.
+
+Để tìm chuyến xe theo tuyến đường, em thiết kế:
+GET
+/api/v1/trips/search?from=HaNoi&to=HCM
+
+Hai tham số from và to được truyền bằng @RequestParam vì đây là điều kiện tìm kiếm/lọc dữ liệu.
+Để đặt vé mới cho chuyến xe, em thiết kế:
+POST
+/api/v1/bookings
+
+Client sẽ gửi thông tin vé và hành khách trong request body dưới dạng JSON. Server sẽ tạo booking mới và trả về thông tin vé đã tạo.
+
+Để hủy vé đã đặt, em thiết kế:
+
+DELETE
+/api/v1/bookings/{bookingId}
+
+Trong đó bookingId là ID của vé cần hủy.
+
+Để cập nhật thông tin hành khách trên vé, em thiết kế:
+
+PUT
+/api/v1/bookings/{bookingId}
+
+Client gửi thông tin cập nhật như họ tên và số điện thoại trong request body. Server sẽ cập nhật dữ liệu của vé tương ứng.

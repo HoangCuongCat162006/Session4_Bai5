@@ -1,0 +1,45 @@
+Phần 2 – Giải thích quyết định thiết kế
+
+Em sử dụng phương thức GET cho các API lấy dữ liệu vì đây là method dùng để đọc dữ liệu từ server mà không làm thay đổi dữ liệu trong hệ thống. Vì vậy API lấy danh sách chuyến xe và API lấy chi tiết chuyến xe theo ID đều sử dụng GET.
+
+Đối với API lấy chi tiết chuyến xe:
+
+GET
+/api/v1/trips/{tripId}
+
+em sử dụng @PathVariable vì tripId là định danh của một tài nguyên cụ thể. Đây là cách thiết kế RESTful chuẩn khi muốn truy cập trực tiếp vào một đối tượng trong hệ thống.
+
+Đối với API tìm chuyến xe theo tuyến đường:
+
+GET
+/api/v1/trips/search?from=HaNoi&to=HCM
+
+em sử dụng @RequestParam vì from và to chỉ là điều kiện tìm kiếm và lọc dữ liệu, không phải ID của tài nguyên.
+
+Em sử dụng POST cho API đặt vé:
+
+POST
+/api/v1/bookings
+
+vì thao tác này tạo mới dữ liệu trong hệ thống. Khi client gửi thông tin đặt vé, server sẽ tự sinh bookingId, nên POST là phù hợp nhất.
+
+Em sử dụng DELETE cho API hủy vé:
+
+DELETE
+/api/v1/bookings/{bookingId}
+
+vì đây là thao tác xóa dữ liệu khỏi hệ thống. bookingId được đặt trên URL để xác định chính xác vé cần hủy.
+
+Em sử dụng PUT cho API cập nhật thông tin hành khách:
+
+PUT
+/api/v1/bookings/{bookingId}
+
+vì đây là thao tác cập nhật dữ liệu đã tồn tại trong hệ thống.
+
+Endpoint khiến em phân vân nhất là API cập nhật thông tin hành khách giữa PUT và PATCH.
+
+PUT thường dùng để cập nhật toàn bộ tài nguyên.
+PATCH thường dùng để cập nhật một phần dữ liệu.
+
+Trong bài này em chọn PUT vì bài toán đang theo hướng CRUD cơ bản và phù hợp với kiến thức REST API nền tảng đang học.
